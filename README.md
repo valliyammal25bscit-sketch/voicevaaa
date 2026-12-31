@@ -49,3 +49,4 @@ npm test
 13. **Prompt 13 - Interactive Practice:** Create exercises where users can select answers, transform sentences, and check their answers, then commit and push to GitHub.
 14. **Prompt 14 - Multiple Choice Quiz:** Create MCQ quizzes with four answer options, correct-answer validation, and explanations, then commit and push to GitHub.
 15. **Prompt 15 - Fill in the Blanks:** Create grammar exercises with instant feedback and correct answers, then commit and push to GitHub.
+16. **Prompt 16 - Difficulty Levels:** Provide beginner, intermediate, and advanced learning lessons, then commit and push to GitHub.
