@@ -167,6 +167,28 @@
           </div>
           <div id="lesson-detail-body" class="lesson-detail-body"></div>
         </section>
+
+        <section id="transformer-section" class="progress-card" aria-label="Sentence Transformation Explorer">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Interactive Explorer</span>
+              <h3>Sentence Transformation</h3>
+            </div>
+          </div>
+          <p class="subtitle">Explore how an active sentence transforms into passive voice step by step.</p>
+          <form id="transformer-form" class="transformer-form">
+            <input id="tf-subject" type="text" value="The teacher" placeholder="Subject (e.g. The teacher)" required />
+            <input id="tf-verb" type="text" value="explains" placeholder="Verb (e.g. explains)" required />
+            <input id="tf-object" type="text" value="the lesson" placeholder="Object (e.g. the lesson)" required />
+            <select id="tf-tense" aria-label="Tense">
+              <option value="present">Present</option>
+              <option value="past">Past</option>
+              <option value="future">Future</option>
+            </select>
+            <button class="btn primary" type="submit">Transform</button>
+          </form>
+          <div id="tf-result" class="tf-result" aria-live="polite"></div>
+        </section>
       </section>
     </main>
 

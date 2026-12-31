@@ -233,6 +233,55 @@ lessonCloseBtn?.addEventListener('click', () => {
   lessonDetail?.classList.add('hidden');
 });
 
+const tfForm = document.getElementById('transformer-form');
+const tfResult = document.getElementById('tf-result');
+const TF_BE = { present: 'is', past: 'was', future: 'will be' };
+const TF_V3 = {
+  write: 'written',
+  writes: 'written',
+  wrote: 'written',
+  explain: 'explained',
+  explains: 'explained',
+  explained: 'explained',
+  cook: 'cooked',
+  cooks: 'cooked',
+  cooked: 'cooked',
+  build: 'built',
+  builds: 'built',
+  built: 'built'
+};
+
+function renderTransformation() {
+  if (!tfForm || !tfResult) return;
+  const subject = document.getElementById('tf-subject').value.trim();
+  const verb = document.getElementById('tf-verb').value.trim();
+  const obj = document.getElementById('tf-object').value.trim();
+  const tense = document.getElementById('tf-tense').value;
+  if (!subject || !verb || !obj) return;
+
+  const be = TF_BE[tense] || 'is';
+  const v3 = TF_V3[verb.toLowerCase()] || (verb.endsWith('e') ? `${verb}d` : `${verb}ed`);
+  const capObj = obj.charAt(0).toUpperCase() + obj.slice(1);
+  const passive = `${capObj} ${be} ${v3} by ${subject.toLowerCase()}.`;
+
+  tfResult.innerHTML = `
+    <p><strong>Active:</strong> ${subject} ${verb} ${obj}.</p>
+    <p><strong>Passive:</strong> ${passive}</p>
+    <ol>
+      <li>Move object <em>"${obj}"</em> to the front.</li>
+      <li>Use <em>"${be}"</em> (${tense}) + past participle <em>"${v3}"</em>.</li>
+      <li>Add agent <em>"by ${subject.toLowerCase()}"</em>.</li>
+    </ol>
+  `;
+}
+
+tfForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  renderTransformation();
+});
+
+renderTransformation();
+
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const target = pill.dataset.section;
