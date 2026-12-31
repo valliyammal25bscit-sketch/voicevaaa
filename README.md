@@ -55,3 +55,4 @@ npm test
 19. **Prompt 19 - Bookmark and Notes:** Allow users to bookmark useful lessons and save personal grammar notes, then commit and push to GitHub.
 20. **Prompt 20 - Search Functionality:** Add search functionality to find lessons, examples, grammar rules, and practice exercises, then commit and push to GitHub.
 21. **Prompt 21 - Profile and Settings:** Create user profile, learning statistics, theme settings, and app information, then commit and push to GitHub.
+22. **Prompt 22 - Navigation and Integration:** Connect all screens using a proper navigation system ensuring every button, card, and menu works correctly, then commit and push to GitHub.
