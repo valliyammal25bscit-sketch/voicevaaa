@@ -152,38 +152,61 @@ const lessonDetailTitle = document.getElementById('lesson-detail-title');
 const lessonDetailBody = document.getElementById('lesson-detail-body');
 const lessonCloseBtn = document.getElementById('lesson-close-btn');
 
-const ACTIVE_VOICE_CONTENT = {
-  title: 'Active Voice Learning',
-  definition:
-    'Active voice is a grammatical voice where the subject of the sentence performs the action expressed by the verb.',
-  easyExplanation:
-    'Think of active voice as "Who does what": the doer comes first, then the action, then the receiver.',
-  structure: 'Subject + Verb + Object',
-  rules: [
-    'Put the doer of the action (subject) first.',
-    'Use a clear action verb matching the subject.',
-    'Place the receiver of the action (object) after the verb.'
-  ],
-  examples: [
-    'The teacher explains the lesson.',
-    'Priya wrote a clear report.',
-    'The students will complete the project tomorrow.'
-  ]
+const LESSONS_CONTENT = {
+  'active-voice': {
+    title: 'Active Voice Learning',
+    definition:
+      'Active voice is a grammatical voice where the subject of the sentence performs the action expressed by the verb.',
+    easyExplanation:
+      'Think of active voice as "Who does what": the doer comes first, then the action, then the receiver.',
+    structure: 'Subject + Verb + Object',
+    rules: [
+      'Put the doer of the action (subject) first.',
+      'Use a clear action verb matching the subject.',
+      'Place the receiver of the action (object) after the verb.'
+    ],
+    examples: [
+      'The teacher explains the lesson.',
+      'Priya wrote a clear report.',
+      'The students will complete the project tomorrow.'
+    ]
+  },
+  'passive-voice': {
+    title: 'Passive Voice Learning',
+    definition:
+      'Passive voice is a grammatical voice where the subject receives the action expressed by the verb rather than performing it.',
+    easyExplanation:
+      'Think of passive voice as "What happened to whom": the receiver comes first, and the doer is optional using "by".',
+    structure: 'Object + Form of "to be" + Past Participle (V3) + (by + Subject)',
+    rules: [
+      'Move the object of the active sentence to the subject position.',
+      'Use the matching tense of "to be" (is, are, was, were, will be).',
+      'Change the main verb into its past participle (V3) form.'
+    ],
+    examples: [
+      'The lesson is explained by the teacher.',
+      'A clear report was written by Priya.',
+      'The project will be completed tomorrow.'
+    ]
+  }
 };
 
-document.querySelector('[data-lesson="active-voice"]')?.addEventListener('click', () => {
-  if (!lessonDetail || !lessonDetailTitle || !lessonDetailBody) return;
-  lessonDetailTitle.textContent = ACTIVE_VOICE_CONTENT.title;
-  lessonDetailBody.innerHTML = `
-    <p><strong>Definition:</strong> ${ACTIVE_VOICE_CONTENT.definition}</p>
-    <p><strong>Easy Explanation:</strong> ${ACTIVE_VOICE_CONTENT.easyExplanation}</p>
-    <p><strong>Structure:</strong> <code>${ACTIVE_VOICE_CONTENT.structure}</code></p>
-    <p><strong>Rules:</strong></p>
-    <ul>${ACTIVE_VOICE_CONTENT.rules.map((r) => `<li>${r}</li>`).join('')}</ul>
-    <p><strong>Examples:</strong></p>
-    <ul>${ACTIVE_VOICE_CONTENT.examples.map((e) => `<li>${e}</li>`).join('')}</ul>
-  `;
-  lessonDetail.classList.remove('hidden');
+document.querySelectorAll('[data-lesson]').forEach((tile) => {
+  tile.addEventListener('click', () => {
+    const lesson = LESSONS_CONTENT[tile.dataset.lesson];
+    if (!lesson || !lessonDetail || !lessonDetailTitle || !lessonDetailBody) return;
+    lessonDetailTitle.textContent = lesson.title;
+    lessonDetailBody.innerHTML = `
+      <p><strong>Definition:</strong> ${lesson.definition}</p>
+      <p><strong>Easy Explanation:</strong> ${lesson.easyExplanation}</p>
+      <p><strong>Structure:</strong> <code>${lesson.structure}</code></p>
+      <p><strong>Rules:</strong></p>
+      <ul>${lesson.rules.map((r) => `<li>${r}</li>`).join('')}</ul>
+      <p><strong>Examples:</strong></p>
+      <ul>${lesson.examples.map((e) => `<li>${e}</li>`).join('')}</ul>
+    `;
+    lessonDetail.classList.remove('hidden');
+  });
 });
 
 lessonCloseBtn?.addEventListener('click', () => {
