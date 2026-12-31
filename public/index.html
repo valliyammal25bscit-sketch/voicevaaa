@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voicevaaa — Sign In</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="auth-view" class="card auth-card" aria-label="Authentication">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">V</div>
+          <div>
+            <h1>Voicevaaa</h1>
+            <p class="subtitle">Your intelligent voice assistant</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true">
+            Login
+          </button>
+          <button id="tab-signup" class="tab" type="button" role="tab" aria-selected="false">
+            Sign Up
+          </button>
+        </div>
+
+        <p id="auth-message" class="message" role="alert" aria-live="polite"></p>
+
+        <form id="login-form" class="auth-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="login-username" type="text" autocomplete="username" required minlength="3" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="login-password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            />
+          </label>
+          <button class="btn primary" type="submit">Sign In</button>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden">
+          <label class="field">
+            <span>Username</span>
+            <input id="signup-username" type="text" autocomplete="username" required minlength="3" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="signup-password"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            />
+          </label>
+          <label class="field">
+            <span>Confirm Password</span>
+            <input
+              id="signup-confirm"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            />
+          </label>
+          <button class="btn primary" type="submit">Create Account</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="card dashboard-card hidden" aria-label="Home Dashboard">
+        <header class="dashboard-header">
+          <div>
+            <h2>Welcome, <span id="dashboard-username">User</span></h2>
+            <p class="subtitle">Voicevaaa Home Dashboard</p>
+          </div>
+          <button id="logout-btn" class="btn secondary" type="button">Logout</button>
+        </header>
+        <div class="dashboard-grid">
+          <article class="tile">
+            <h3>Voice Status</h3>
+            <p>Ready for wake word: <code>hey voiceva</code></p>
+          </article>
+          <article class="tile">
+            <h3>Session</h3>
+            <p id="session-status">Authenticated</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

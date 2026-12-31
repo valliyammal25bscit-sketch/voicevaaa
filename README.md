@@ -31,3 +31,4 @@ npm test
 ## Prompts Log
 
 1. **Prompt 1 - Project Initialization:** Create the voiceva project with the required folder structure, package configuration, dependencies, and development environment.
+2. **Prompt 2 - Login and Registration:** Create a modern and responsive Voicevaaa login and signup system with username, password, confirm password, logout, and automatic navigation to the home dashboard after successful login.
