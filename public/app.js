@@ -853,3 +853,31 @@ themeToggleBtn?.addEventListener('click', () => {
 
 applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || 'dark');
 syncProfilePanel();
+
+
+const SECTION_LINKS = {
+  lessons: 'levels-section',
+  practice: 'practice-section',
+  quiz: 'quiz-section'
+};
+
+document.querySelectorAll('#dashboard-content .tile').forEach((tile) => {
+  tile.style.cursor = 'pointer';
+  tile.addEventListener('click', () => {
+    const group = tile.dataset.group;
+    const targetId = SECTION_LINKS[group];
+    if (targetId) {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash;
+  if (hash === '#/login') {
+    navigateToLogin();
+  } else if (hash === '#/dashboard' && localStorage.getItem(STORAGE_KEY_SESSION)) {
+    const session = loadJson(STORAGE_KEY_SESSION, null);
+    if (session?.username) navigateToDashboard(session.username);
+  }
+});
