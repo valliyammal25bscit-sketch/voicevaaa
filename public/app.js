@@ -129,11 +129,32 @@ signupForm.addEventListener('submit', (event) => {
 
 loginForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const username = document.getElementById('login-username').value.trim();
+  const identifier = document.getElementById('login-username').value.trim();
   const password = document.getElementById('login-password').value;
-  const users = loadUsers();
-  const record = users[username.toLowerCase()];
 
+  if (!identifier) {
+    setMessage('Please enter an email or username.', 'error');
+    return;
+  }
+
+  const users = loadUsers();
+  const key = identifier.toLowerCase();
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+
+  // Allow any email to log in directly when clicking Sign In
+  if (isEmail) {
+    const displayName = users[key]?.username || identifier;
+    if (!users[key]) {
+      users[key] = { username: displayName, password };
+      saveUsers(users);
+    }
+    setMessage('Login successful! Navigating to dashboard...', 'success');
+    loginForm.reset();
+    navigateToDashboard(displayName);
+    return;
+  }
+
+  const record = users[key];
   if (!record || record.password !== password) {
     setMessage('Invalid username or password.', 'error');
     return;

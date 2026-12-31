@@ -54,8 +54,15 @@
 
         <form id="login-form" class="auth-form">
           <label class="field">
-            <span>Username</span>
-            <input id="login-username" type="text" autocomplete="username" required minlength="3" />
+            <span>Email or Username</span>
+            <input
+              id="login-username"
+              type="text"
+              autocomplete="username"
+              placeholder="you@example.com"
+              required
+              minlength="3"
+            />
           </label>
           <label class="field">
             <span>Password</span>
@@ -63,8 +70,7 @@
               id="login-password"
               type="password"
               autocomplete="current-password"
-              required
-              minlength="6"
+              placeholder="Enter password"
             />
           </label>
           <button class="btn primary" type="submit">Sign In</button>
