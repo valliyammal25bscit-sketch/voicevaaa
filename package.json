@@ -1,0 +1,30 @@
+{
+  "name": "voicevaaa",
+  "version": "0.1.0",
+  "description": "Voicevaaa modular voice assistant project",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "voice-assistant",
+    "voiceva",
+    "speech",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0"
+  }
+}
