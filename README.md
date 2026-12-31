@@ -45,3 +45,4 @@ npm test
 9. **Prompt 9 - Passive Voice Learning:** Explain passive voice with definition, sentences, structure, rules, examples, and easy explanation, then commit and push to GitHub.
 10. **Prompt 10 - Tense-Wise Learning:** Include present, past, and future tense transformations with appropriate examples, then commit and push to GitHub.
 11. **Prompt 11 - Sentence Transformation:** Create an interactive section where users can explore how active voice sentences change into passive voice, then commit and push to GitHub.
+12. **Prompt 12 - Examples Library:** Provide organized examples for different tenses and sentence types, then commit and push to GitHub.
