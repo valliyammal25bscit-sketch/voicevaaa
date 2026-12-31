@@ -57,3 +57,4 @@ npm test
 21. **Prompt 21 - Profile and Settings:** Create user profile, learning statistics, theme settings, and app information, then commit and push to GitHub.
 22. **Prompt 22 - Navigation and Integration:** Connect all screens using a proper navigation system ensuring every button, card, and menu works correctly, then commit and push to GitHub.
 23. **Prompt 23 - Data Storage:** Implement reliable local storage so bookmarks, notes, and progress remain available after restarting the app, then commit and push to GitHub.
+24. **Prompt 24 - Testing and Error Fixing:** Test all screens, navigation, quiz logic, data storage, responsiveness, and functionality, fix all major errors, then commit and push to GitHub.
