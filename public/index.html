@@ -79,18 +79,37 @@
         <header class="dashboard-header">
           <div>
             <h2>Welcome, <span id="dashboard-username">User</span></h2>
-            <p class="subtitle">Voicevaaa Home Dashboard</p>
+            <p class="subtitle">Voicevaaa Educational Learning Hub</p>
           </div>
           <button id="logout-btn" class="btn secondary" type="button">Logout</button>
         </header>
-        <div class="dashboard-grid">
-          <article class="tile">
+
+        <nav class="edu-nav" aria-label="Dashboard Sections">
+          <button class="nav-pill active" type="button" data-section="overview">Overview</button>
+          <button class="nav-pill" type="button" data-section="lessons">Voice Lessons</button>
+          <button class="nav-pill" type="button" data-section="practice">Practice Lab</button>
+        </nav>
+
+        <div id="dashboard-content" class="dashboard-grid">
+          <article class="tile" data-group="overview">
+            <span class="tile-tag">Assistant</span>
             <h3>Voice Status</h3>
             <p>Ready for wake word: <code>hey voiceva</code></p>
           </article>
-          <article class="tile">
-            <h3>Session</h3>
-            <p id="session-status">Authenticated</p>
+          <article class="tile" data-group="overview">
+            <span class="tile-tag">Session</span>
+            <h3>Active Learner</h3>
+            <p id="session-status">Authenticated &amp; synced</p>
+          </article>
+          <article class="tile" data-group="lessons">
+            <span class="tile-tag">Module 01</span>
+            <h3>Pronunciation &amp; Clarity</h3>
+            <p>Guided voice exercises for clear speech recognition.</p>
+          </article>
+          <article class="tile" data-group="practice">
+            <span class="tile-tag">Interactive</span>
+            <h3>Command Practice Lab</h3>
+            <p>Test custom voice triggers in a distraction-free workspace.</p>
           </article>
         </div>
       </section>

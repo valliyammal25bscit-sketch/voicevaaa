@@ -112,6 +112,21 @@ loginForm.addEventListener('submit', (event) => {
 
 logoutBtn.addEventListener('click', navigateToLogin);
 
+// Smooth section filtering in educational dashboard
+const navPills = document.querySelectorAll('.nav-pill');
+const dashboardTiles = document.querySelectorAll('#dashboard-content .tile');
+
+navPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    const target = pill.dataset.section;
+    navPills.forEach((btn) => btn.classList.toggle('active', btn === pill));
+    dashboardTiles.forEach((tile) => {
+      const show = target === 'overview' || tile.dataset.group === target;
+      tile.classList.toggle('hidden', !show);
+    });
+  });
+});
+
 // Restore active session on load
 const existingSession = localStorage.getItem(STORAGE_KEY_SESSION);
 if (existingSession) {
