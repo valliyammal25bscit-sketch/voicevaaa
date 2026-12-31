@@ -346,6 +346,36 @@ exTense?.addEventListener('change', renderExamplesLibrary);
 exType?.addEventListener('change', renderExamplesLibrary);
 renderExamplesLibrary();
 
+const practiceForm = document.getElementById('practice-form');
+const practiceFeedback = document.getElementById('practice-feedback');
+const PRACTICE_KEY = {
+  'prac-1': 'Dinner is prepared by the chef.',
+  'prac-2': 'Maya sang the song.',
+  'prac-3': 'The fence was painted by Alex.'
+};
+
+function normalizePractice(str) {
+  return String(str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?]+$/, '');
+}
+
+practiceForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!practiceFeedback) return;
+  let score = 0;
+  const lines = Object.entries(PRACTICE_KEY).map(([id, expected]) => {
+    const val = document.getElementById(id)?.value || '';
+    const ok = normalizePractice(val) === normalizePractice(expected);
+    if (ok) score += 1;
+    return `<li>${ok ? '✔' : '✖'} <strong>${id.toUpperCase()}:</strong> ${
+      ok ? 'Correct!' : `Expected "${expected}"`
+    }</li>`;
+  });
+  practiceFeedback.innerHTML = `<p><strong>Score: ${score}/${Object.keys(PRACTICE_KEY).length}</strong></p><ul>${lines.join('')}</ul>`;
+});
+
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const target = pill.dataset.section;

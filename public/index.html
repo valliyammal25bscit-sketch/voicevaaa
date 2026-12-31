@@ -214,6 +214,41 @@
           </div>
           <ul id="examples-list" class="tf-result"></ul>
         </section>
+
+        <section id="practice-section" class="progress-card" aria-label="Interactive Practice">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Practice</span>
+              <h3>Interactive Practice Exercises</h3>
+            </div>
+          </div>
+          <form id="practice-form" class="auth-form">
+            <label class="field">
+              <span>1. Passive of "The chef prepares dinner."</span>
+              <select id="prac-1">
+                <option value="">Select an answer...</option>
+                <option value="Dinner is prepared by the chef.">Dinner is prepared by the chef.</option>
+                <option value="Dinner was prepare by the chef.">Dinner was prepare by the chef.</option>
+                <option value="The chef is prepared by dinner.">The chef is prepared by dinner.</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>2. Active of "The song was sung by Maya."</span>
+              <select id="prac-2">
+                <option value="">Select an answer...</option>
+                <option value="Maya sings the song.">Maya sings the song.</option>
+                <option value="Maya sang the song.">Maya sang the song.</option>
+                <option value="The song sang Maya.">The song sang Maya.</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>3. Transform to passive: "Alex painted the fence."</span>
+              <input id="prac-3" type="text" placeholder="Type passive sentence..." />
+            </label>
+            <button class="btn primary" type="submit">Check Answers</button>
+          </form>
+          <div id="practice-feedback" class="tf-result" aria-live="polite"></div>
+        </section>
       </section>
     </main>
 
