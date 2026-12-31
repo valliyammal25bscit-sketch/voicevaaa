@@ -485,6 +485,30 @@ body {
   color: var(--text);
 }
 
+.quiz-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+
+.quiz-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+.quiz-stat span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.quiz-stat strong {
+  font-size: 1.05rem;
+}
+
 @media (max-width: 560px) {
   .card {
     padding: 1.35rem;

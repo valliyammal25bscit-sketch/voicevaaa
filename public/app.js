@@ -448,7 +448,25 @@ if (quizForm) {
         ok ? 'Correct!' : `Correct answer: "${q.options[q.correctIndex]}"`
       } — <em>${q.explanation}</em></li>`;
     });
-    quizResults.innerHTML = `<p><strong>Quiz Score: ${score}/${QUIZ_QUESTIONS.length}</strong></p><ul>${summary.join('')}</ul>`;
+    const total = QUIZ_QUESTIONS.length;
+    const incorrect = total - score;
+    const pct = Math.round((score / total) * 100);
+    const rating =
+      pct >= 80
+        ? 'Excellent — Great mastery of active & passive voice!'
+        : pct >= 50
+          ? 'Good Progress — Review missed explanations to hit 100%.'
+          : 'Needs Practice — Revisit the lessons and try again.';
+
+    quizResults.innerHTML = `
+      <div class="quiz-summary-grid">
+        <div class="quiz-stat"><span>Score</span><strong>${score}/${total} (${pct}%)</strong></div>
+        <div class="quiz-stat"><span>Correct Answers</span><strong>${score}</strong></div>
+        <div class="quiz-stat"><span>Incorrect Answers</span><strong>${incorrect}</strong></div>
+      </div>
+      <p><strong>Performance Summary:</strong> ${rating}</p>
+      <ul>${summary.join('')}</ul>
+    `;
   });
 }
 

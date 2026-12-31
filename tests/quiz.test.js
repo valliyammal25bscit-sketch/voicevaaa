@@ -16,7 +16,10 @@ test('QuizService validates answers, computes score, and returns explanations', 
   const result = quiz.gradeQuiz({ q1: 1, q2: 2, q3: 0 });
   assert.equal(result.score, 2);
   assert.equal(result.total, 3);
+  assert.equal(result.correctCount, 2);
+  assert.equal(result.incorrectCount, 1);
   assert.equal(result.percentage, 67);
+  assert.equal(result.performance.rating, 'Good Progress');
   assert.equal(result.details[2].isCorrect, false);
   assert.match(result.details[2].explanation, /being \+ V3/);
 });
