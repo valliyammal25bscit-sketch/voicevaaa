@@ -41,3 +41,4 @@ npm test
 5. **Prompt 5 - Splash Screen:** Create a branded Voicevaaa splash screen with application logo, tagline, and smooth loading transition, then commit and push to GitHub.
 6. **Prompt 6 - Onboarding:** Create onboarding screens explaining the application learning features, then commit and push to GitHub.
 7. **Prompt 7 - Home Dashboard:** Create a dashboard containing welcome message, active voice learning, passive voice learning, grammar lessons, practice exercises, quiz section, and learning progress, then commit and push to GitHub.
+8. **Prompt 8 - Active Voice Learning:** Explain active voice with definition, sentences, structure, rules, examples, and easy explanation, then commit and push to GitHub.
