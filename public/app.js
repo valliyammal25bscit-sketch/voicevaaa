@@ -282,6 +282,70 @@ tfForm?.addEventListener('submit', (event) => {
 
 renderTransformation();
 
+const EXAMPLES_DATA = [
+  {
+    tense: 'present',
+    type: 'declarative',
+    active: 'The librarian arranges the books.',
+    passive: 'The books are arranged by the librarian.'
+  },
+  {
+    tense: 'present',
+    type: 'negative',
+    active: 'She does not ignore the feedback.',
+    passive: 'The feedback is not ignored by her.'
+  },
+  {
+    tense: 'past',
+    type: 'interrogative',
+    active: 'Did the students complete the quiz?',
+    passive: 'Was the quiz completed by the students?'
+  },
+  {
+    tense: 'past',
+    type: 'declarative',
+    active: 'Meera designed the poster.',
+    passive: 'The poster was designed by Meera.'
+  },
+  {
+    tense: 'future',
+    type: 'declarative',
+    active: 'The mentor will review your essay.',
+    passive: 'Your essay will be reviewed by the mentor.'
+  },
+  {
+    tense: 'present',
+    type: 'imperative',
+    active: 'Open the workbook.',
+    passive: 'Let the workbook be opened.'
+  }
+];
+
+const exTense = document.getElementById('ex-tense');
+const exType = document.getElementById('ex-type');
+const examplesList = document.getElementById('examples-list');
+
+function renderExamplesLibrary() {
+  if (!examplesList || !exTense || !exType) return;
+  const tense = exTense.value;
+  const type = exType.value;
+  const items = EXAMPLES_DATA.filter(
+    (item) => (tense === 'all' || item.tense === tense) && (type === 'all' || item.type === type)
+  );
+  examplesList.innerHTML = items.length
+    ? items
+        .map(
+          (item) =>
+            `<li><code>${item.tense} · ${item.type}</code> <strong>${item.active}</strong> → ${item.passive}</li>`
+        )
+        .join('')
+    : '<li>No examples match this filter.</li>';
+}
+
+exTense?.addEventListener('change', renderExamplesLibrary);
+exType?.addEventListener('change', renderExamplesLibrary);
+renderExamplesLibrary();
+
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const target = pill.dataset.section;

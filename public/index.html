@@ -189,6 +189,31 @@
           </form>
           <div id="tf-result" class="tf-result" aria-live="polite"></div>
         </section>
+
+        <section id="examples-section" class="progress-card" aria-label="Examples Library">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Reference</span>
+              <h3>Examples Library</h3>
+            </div>
+          </div>
+          <div class="transformer-form">
+            <select id="ex-tense" aria-label="Filter by tense">
+              <option value="all">All Tenses</option>
+              <option value="present">Present</option>
+              <option value="past">Past</option>
+              <option value="future">Future</option>
+            </select>
+            <select id="ex-type" aria-label="Filter by sentence type">
+              <option value="all">All Sentence Types</option>
+              <option value="declarative">Declarative</option>
+              <option value="negative">Negative</option>
+              <option value="interrogative">Interrogative</option>
+              <option value="imperative">Imperative</option>
+            </select>
+          </div>
+          <ul id="examples-list" class="tf-result"></ul>
+        </section>
       </section>
     </main>
 
