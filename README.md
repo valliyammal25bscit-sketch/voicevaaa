@@ -38,3 +38,4 @@ npm test
 2. **Prompt 2 - Login and Registration:** Create a modern and responsive Voicevaaa login and signup system with username, password, confirm password, logout, and automatic navigation to the home dashboard after successful login.
 3. **Prompt 3 - Application Architecture:** Create a modular architecture with separate components, pages, utilities, services, and data files, then commit and push to GitHub.
 4. **Prompt 4 - UI/UX Design:** Create a modern educational interface with attractive typography, clean layouts, smooth navigation, and a professional color palette, then commit and push to GitHub.
+5. **Prompt 5 - Splash Screen:** Create a branded Voicevaaa splash screen with application logo, tagline, and smooth loading transition, then commit and push to GitHub.
