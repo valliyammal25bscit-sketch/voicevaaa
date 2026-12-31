@@ -7,7 +7,16 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app-shell">
+    <section id="splash-screen" class="splash-screen" aria-label="Loading Voicevaaa">
+      <div class="splash-logo" aria-hidden="true">V</div>
+      <h1 class="splash-title">Voicevaaa</h1>
+      <p class="splash-tagline">Learn, Speak &amp; Master with Voice</p>
+      <div class="splash-loader" role="progressbar" aria-label="Loading application">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </section>
+
+    <main id="app-shell" class="app-shell hidden">
       <section id="auth-view" class="card auth-card" aria-label="Authentication">
         <div class="brand">
           <div class="brand-badge" aria-hidden="true">V</div>

@@ -1,6 +1,8 @@
 const STORAGE_KEY_USERS = 'voicevaaa_users';
 const STORAGE_KEY_SESSION = 'voicevaaa_session';
 
+const splashScreen = document.getElementById('splash-screen');
+const appShell = document.getElementById('app-shell');
 const authView = document.getElementById('auth-view');
 const dashboardView = document.getElementById('dashboard-view');
 const tabLogin = document.getElementById('tab-login');
@@ -127,7 +129,16 @@ navPills.forEach((pill) => {
   });
 });
 
-// Restore active session on load
+// Restore active session on load after smooth splash transition
+function finishSplash() {
+  if (!splashScreen || !appShell) return;
+  splashScreen.classList.add('fade-out');
+  appShell.classList.remove('hidden');
+  setTimeout(() => {
+    splashScreen.classList.add('hidden');
+  }, 420);
+}
+
 const existingSession = localStorage.getItem(STORAGE_KEY_SESSION);
 if (existingSession) {
   try {
@@ -139,3 +150,5 @@ if (existingSession) {
     navigateToLogin();
   }
 }
+
+setTimeout(finishSplash, 900);
