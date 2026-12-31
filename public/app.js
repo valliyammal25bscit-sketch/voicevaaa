@@ -581,3 +581,48 @@ if (existingSession) {
 }
 
 setTimeout(finishSplash, 900);
+
+
+const LEVELS_DATA = {
+  beginner: {
+    summary: 'Master simple present and simple past Subject-Verb-Object transformations.',
+    lessons: [
+      'Simple Present: Maya reads the book. → The book is read by Maya.',
+      'Simple Past: Tom kicked the ball. → The ball was kicked by Tom.'
+    ]
+  },
+  intermediate: {
+    summary: 'Practice continuous and perfect tenses with auxiliary "being" and "been".',
+    lessons: [
+      'Continuous: They are building a bridge. → A bridge is being built by them.',
+      'Perfect: She has solved the puzzle. → The puzzle has been solved by her.'
+    ]
+  },
+  advanced: {
+    summary: 'Handle modal verbs, interrogatives, imperatives, and agentless passives.',
+    lessons: [
+      'Imperative: Submit the form on time. → Let the form be submitted on time.',
+      'Interrogative: Who wrote this novel? → By whom was this novel written?'
+    ]
+  }
+};
+
+const levelTabs = document.querySelectorAll('#level-tabs [data-level]');
+const levelContent = document.getElementById('level-content');
+
+function renderLevel(levelKey = 'beginner') {
+  const data = LEVELS_DATA[levelKey];
+  if (!data || !levelContent) return;
+  levelContent.innerHTML = `<p>${data.summary}</p><ul>${data.lessons
+    .map((l) => `<li>${l}</li>`)
+    .join('')}</ul>`;
+}
+
+levelTabs.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    levelTabs.forEach((b) => b.classList.toggle('active', b === btn));
+    renderLevel(btn.dataset.level);
+  });
+});
+
+renderLevel('beginner');
