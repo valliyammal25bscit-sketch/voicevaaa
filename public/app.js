@@ -188,6 +188,26 @@ const LESSONS_CONTENT = {
       'A clear report was written by Priya.',
       'The project will be completed tomorrow.'
     ]
+  },
+  'tense-wise': {
+    title: 'Tense-Wise Learning (Present, Past & Future)',
+    definition:
+      'Active-to-passive voice transformations depend on the tense of the original verb while keeping the meaning unchanged.',
+    easyExplanation:
+      'Keep the same tense! Only change the helping verb ("to be") to match Present, Past, or Future, and always use V3.',
+    structure: 'Present (is/are + V3) · Past (was/were + V3) · Future (will be + V3)',
+    rules: [
+      'Present Simple: She writes a letter → A letter is written by her.',
+      'Present Continuous: They are painting the room → The room is being painted by them.',
+      'Past Simple: The chef cooked a meal → A meal was cooked by the chef.',
+      'Past Continuous: She was reading a novel → A novel was being read by her.',
+      'Future Simple: We will launch the app → The app will be launched by us.'
+    ],
+    examples: [
+      'Present Perfect: He has finished the task → The task has been finished by him.',
+      'Past Perfect: The team had won the match → The match had been won by the team.',
+      'Future Perfect: She will have completed it → It will have been completed by her.'
+    ]
   }
 };
 
