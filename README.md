@@ -58,3 +58,4 @@ npm test
 22. **Prompt 22 - Navigation and Integration:** Connect all screens using a proper navigation system ensuring every button, card, and menu works correctly, then commit and push to GitHub.
 23. **Prompt 23 - Data Storage:** Implement reliable local storage so bookmarks, notes, and progress remain available after restarting the app, then commit and push to GitHub.
 24. **Prompt 24 - Testing and Error Fixing:** Test all screens, navigation, quiz logic, data storage, responsiveness, and functionality, fix all major errors, then commit and push to GitHub.
+25. **Prompt 25 - Colourful Logo Design:** Create a unique, attractive, colourful, and professional Voicevaaa application logo using vibrant gradient colours, creative typography, and a modern education-themed voice icon for splash screen, login page, app icon, and home dashboard, then commit and push to GitHub.
