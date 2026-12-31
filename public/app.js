@@ -1,8 +1,38 @@
 const STORAGE_KEY_USERS = 'voicevaaa_users';
 const STORAGE_KEY_SESSION = 'voicevaaa_session';
+const STORAGE_KEY_ONBOARDED = 'voicevaaa_onboarded';
+
+const ONBOARDING_SLIDES = [
+  {
+    badge: 'Step 1 of 3',
+    title: 'Interactive Voice Lessons',
+    description:
+      'Practice speaking and listening with guided modules designed to build clarity, fluency, and confidence.'
+  },
+  {
+    badge: 'Step 2 of 3',
+    title: 'Smart Command Practice Lab',
+    description:
+      'Experiment with natural voice triggers and receive instant responses in a distraction-free workspace.'
+  },
+  {
+    badge: 'Step 3 of 3',
+    title: 'Personalized Learning Hub',
+    description:
+      'Track your daily voice milestones, save favorite exercises, and pick up right where you left off.'
+  }
+];
 
 const splashScreen = document.getElementById('splash-screen');
 const appShell = document.getElementById('app-shell');
+const onboardingView = document.getElementById('onboarding-view');
+const onboardingBadge = document.getElementById('onboarding-badge');
+const onboardingTitle = document.getElementById('onboarding-title');
+const onboardingDesc = document.getElementById('onboarding-desc');
+const onboardingDots = document.getElementById('onboarding-dots');
+const onboardingPrev = document.getElementById('onboarding-prev');
+const onboardingNext = document.getElementById('onboarding-next');
+const onboardingSkip = document.getElementById('onboarding-skip');
 const authView = document.getElementById('auth-view');
 const dashboardView = document.getElementById('dashboard-view');
 const tabLogin = document.getElementById('tab-login');
@@ -129,7 +159,47 @@ navPills.forEach((pill) => {
   });
 });
 
-// Restore active session on load after smooth splash transition
+let onboardingIndex = 0;
+
+function renderOnboardingSlide() {
+  if (!onboardingView) return;
+  const slide = ONBOARDING_SLIDES[onboardingIndex];
+  onboardingBadge.textContent = slide.badge;
+  onboardingTitle.textContent = slide.title;
+  onboardingDesc.textContent = slide.description;
+  onboardingPrev.disabled = onboardingIndex === 0;
+  onboardingNext.textContent =
+    onboardingIndex === ONBOARDING_SLIDES.length - 1 ? 'Get Started' : 'Next';
+  onboardingDots.innerHTML = ONBOARDING_SLIDES.map(
+    (_, idx) => `<span class="onboarding-dot ${idx === onboardingIndex ? 'active' : ''}"></span>`
+  ).join('');
+}
+
+function completeOnboarding() {
+  localStorage.setItem(STORAGE_KEY_ONBOARDED, 'true');
+  onboardingView?.classList.add('hidden');
+  authView.classList.remove('hidden');
+}
+
+onboardingPrev?.addEventListener('click', () => {
+  if (onboardingIndex > 0) {
+    onboardingIndex -= 1;
+    renderOnboardingSlide();
+  }
+});
+
+onboardingNext?.addEventListener('click', () => {
+  if (onboardingIndex < ONBOARDING_SLIDES.length - 1) {
+    onboardingIndex += 1;
+    renderOnboardingSlide();
+  } else {
+    completeOnboarding();
+  }
+});
+
+onboardingSkip?.addEventListener('click', completeOnboarding);
+
+// Restore active session or show onboarding on first visit
 function finishSplash() {
   if (!splashScreen || !appShell) return;
   splashScreen.classList.add('fade-out');
@@ -149,6 +219,10 @@ if (existingSession) {
   } catch {
     navigateToLogin();
   }
+} else if (!localStorage.getItem(STORAGE_KEY_ONBOARDED)) {
+  authView.classList.add('hidden');
+  onboardingView?.classList.remove('hidden');
+  renderOnboardingSlide();
 }
 
 setTimeout(finishSplash, 900);

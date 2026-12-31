@@ -17,6 +17,20 @@
     </section>
 
     <main id="app-shell" class="app-shell hidden">
+      <section id="onboarding-view" class="card onboarding-card hidden" aria-label="Onboarding">
+        <div class="onboarding-header">
+          <span id="onboarding-badge" class="tile-tag">Step 1 of 3</span>
+          <button id="onboarding-skip" class="btn secondary" type="button">Skip</button>
+        </div>
+        <h2 id="onboarding-title" class="onboarding-title">Interactive Voice Lessons</h2>
+        <p id="onboarding-desc" class="subtitle"></p>
+        <div id="onboarding-dots" class="onboarding-dots" aria-hidden="true"></div>
+        <div class="onboarding-actions">
+          <button id="onboarding-prev" class="btn secondary" type="button">Back</button>
+          <button id="onboarding-next" class="btn primary" type="button">Next</button>
+        </div>
+      </section>
+
       <section id="auth-view" class="card auth-card" aria-label="Authentication">
         <div class="brand">
           <div class="brand-badge" aria-hidden="true">V</div>
