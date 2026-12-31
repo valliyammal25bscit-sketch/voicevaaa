@@ -43,3 +43,4 @@ npm test
 7. **Prompt 7 - Home Dashboard:** Create a dashboard containing welcome message, active voice learning, passive voice learning, grammar lessons, practice exercises, quiz section, and learning progress, then commit and push to GitHub.
 8. **Prompt 8 - Active Voice Learning:** Explain active voice with definition, sentences, structure, rules, examples, and easy explanation, then commit and push to GitHub.
 9. **Prompt 9 - Passive Voice Learning:** Explain passive voice with definition, sentences, structure, rules, examples, and easy explanation, then commit and push to GitHub.
+10. **Prompt 10 - Tense-Wise Learning:** Include present, past, and future tense transformations with appropriate examples, then commit and push to GitHub.
