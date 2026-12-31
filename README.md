@@ -40,3 +40,4 @@ npm test
 4. **Prompt 4 - UI/UX Design:** Create a modern educational interface with attractive typography, clean layouts, smooth navigation, and a professional color palette, then commit and push to GitHub.
 5. **Prompt 5 - Splash Screen:** Create a branded Voicevaaa splash screen with application logo, tagline, and smooth loading transition, then commit and push to GitHub.
 6. **Prompt 6 - Onboarding:** Create onboarding screens explaining the application learning features, then commit and push to GitHub.
+7. **Prompt 7 - Home Dashboard:** Create a dashboard containing welcome message, active voice learning, passive voice learning, grammar lessons, practice exercises, quiz section, and learning progress, then commit and push to GitHub.
