@@ -644,3 +644,63 @@ levelTabs.forEach((btn) => {
 });
 
 renderLevel('beginner');
+
+
+const STORAGE_KEY_PROGRESS = 'voicevaaa_progress';
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS)) || {
+      completedLessons: [],
+      quizScores: []
+    };
+  } catch {
+    return { completedLessons: [], quizScores: [] };
+  }
+}
+
+function saveAndRenderProgress(progress) {
+  localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
+  const total = 10;
+  const count = progress.completedLessons.length;
+  const pct = Math.min(100, Math.round((count / total) * 100));
+  const avg = progress.quizScores.length
+    ? Math.round(progress.quizScores.reduce((a, b) => a + b, 0) / progress.quizScores.length)
+    : 0;
+
+  const pctEl = document.getElementById('progress-percent');
+  const fillEl = document.querySelector('.progress-fill');
+  const trackEl = document.querySelector('.progress-track');
+  const subEl = document.querySelector('#dashboard-view .progress-card .subtitle');
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
+  if (subEl) {
+    subEl.textContent = `${count} of ${total} lessons completed · ${avg}% avg quiz score`;
+  }
+}
+
+document.querySelectorAll('[data-lesson]').forEach((tile) => {
+  tile.addEventListener('click', () => {
+    const progress = loadProgress();
+    const id = tile.dataset.lesson;
+    if (id && !progress.completedLessons.includes(id)) {
+      progress.completedLessons.push(id);
+      saveAndRenderProgress(progress);
+    }
+  });
+});
+
+document.getElementById('quiz-form')?.addEventListener('submit', () => {
+  const progress = loadProgress();
+  const total = QUIZ_QUESTIONS.length;
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((q) => {
+    const chosen = document.querySelector(`#quiz-form input[name="${q.id}"]:checked`)?.value;
+    if (Number(chosen) === q.correctIndex) score += 1;
+  });
+  progress.quizScores.push(Math.round((score / total) * 100));
+  saveAndRenderProgress(progress);
+});
+
+saveAndRenderProgress(loadProgress());
