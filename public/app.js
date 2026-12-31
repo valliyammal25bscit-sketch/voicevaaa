@@ -147,6 +147,48 @@ logoutBtn.addEventListener('click', navigateToLogin);
 // Smooth section filtering in educational dashboard
 const navPills = document.querySelectorAll('.nav-pill');
 const dashboardTiles = document.querySelectorAll('#dashboard-content .tile');
+const lessonDetail = document.getElementById('lesson-detail');
+const lessonDetailTitle = document.getElementById('lesson-detail-title');
+const lessonDetailBody = document.getElementById('lesson-detail-body');
+const lessonCloseBtn = document.getElementById('lesson-close-btn');
+
+const ACTIVE_VOICE_CONTENT = {
+  title: 'Active Voice Learning',
+  definition:
+    'Active voice is a grammatical voice where the subject of the sentence performs the action expressed by the verb.',
+  easyExplanation:
+    'Think of active voice as "Who does what": the doer comes first, then the action, then the receiver.',
+  structure: 'Subject + Verb + Object',
+  rules: [
+    'Put the doer of the action (subject) first.',
+    'Use a clear action verb matching the subject.',
+    'Place the receiver of the action (object) after the verb.'
+  ],
+  examples: [
+    'The teacher explains the lesson.',
+    'Priya wrote a clear report.',
+    'The students will complete the project tomorrow.'
+  ]
+};
+
+document.querySelector('[data-lesson="active-voice"]')?.addEventListener('click', () => {
+  if (!lessonDetail || !lessonDetailTitle || !lessonDetailBody) return;
+  lessonDetailTitle.textContent = ACTIVE_VOICE_CONTENT.title;
+  lessonDetailBody.innerHTML = `
+    <p><strong>Definition:</strong> ${ACTIVE_VOICE_CONTENT.definition}</p>
+    <p><strong>Easy Explanation:</strong> ${ACTIVE_VOICE_CONTENT.easyExplanation}</p>
+    <p><strong>Structure:</strong> <code>${ACTIVE_VOICE_CONTENT.structure}</code></p>
+    <p><strong>Rules:</strong></p>
+    <ul>${ACTIVE_VOICE_CONTENT.rules.map((r) => `<li>${r}</li>`).join('')}</ul>
+    <p><strong>Examples:</strong></p>
+    <ul>${ACTIVE_VOICE_CONTENT.examples.map((e) => `<li>${e}</li>`).join('')}</ul>
+  `;
+  lessonDetail.classList.remove('hidden');
+});
+
+lessonCloseBtn?.addEventListener('click', () => {
+  lessonDetail?.classList.add('hidden');
+});
 
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {

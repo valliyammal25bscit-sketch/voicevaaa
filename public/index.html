@@ -130,7 +130,7 @@
         </section>
 
         <div id="dashboard-content" class="dashboard-grid">
-          <article class="tile" data-group="voice">
+          <article class="tile" data-group="voice" data-lesson="active-voice">
             <span class="tile-tag">Voice Module</span>
             <h3>Active Voice Learning</h3>
             <p>Master direct subject-verb-object sentences for clear communication.</p>
@@ -156,6 +156,17 @@
             <p>Test your active &amp; passive voice mastery with instant feedback.</p>
           </article>
         </div>
+
+        <section id="lesson-detail" class="progress-card hidden" aria-label="Lesson Detail">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Lesson Guide</span>
+              <h3 id="lesson-detail-title">Active Voice Learning</h3>
+            </div>
+            <button id="lesson-close-btn" class="btn secondary" type="button">Close</button>
+          </div>
+          <div id="lesson-detail-body" class="lesson-detail-body"></div>
+        </section>
       </section>
     </main>
 
