@@ -54,3 +54,4 @@ npm test
 18. **Prompt 18 - Progress Tracking:** Track completed lessons, quiz scores, and learning progress locally, then commit and push to GitHub.
 19. **Prompt 19 - Bookmark and Notes:** Allow users to bookmark useful lessons and save personal grammar notes, then commit and push to GitHub.
 20. **Prompt 20 - Search Functionality:** Add search functionality to find lessons, examples, grammar rules, and practice exercises, then commit and push to GitHub.
+21. **Prompt 21 - Profile and Settings:** Create user profile, learning statistics, theme settings, and app information, then commit and push to GitHub.
