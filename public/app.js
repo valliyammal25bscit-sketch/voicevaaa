@@ -452,6 +452,57 @@ if (quizForm) {
   });
 }
 
+const FILL_BLANKS_DATA = [
+  {
+    id: 'fb-1',
+    prompt: 'The cake _____ baked by my grandmother yesterday.',
+    answer: 'was',
+    hint: 'Simple past singular auxiliary'
+  },
+  {
+    id: 'fb-2',
+    prompt: 'New books are _____ to the library every month.',
+    answer: 'added',
+    hint: 'Past participle (V3) of "add"'
+  },
+  {
+    id: 'fb-3',
+    prompt: 'The project will _____ completed by Friday.',
+    answer: 'be',
+    hint: 'Future passive auxiliary after "will"'
+  }
+];
+
+const fillBlanksList = document.getElementById('fill-blanks-list');
+if (fillBlanksList) {
+  fillBlanksList.innerHTML = FILL_BLANKS_DATA.map(
+    (item) => `
+      <div class="field">
+        <span>${item.prompt}</span>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input id="input-${item.id}" type="text" placeholder="Type missing word..." />
+          <button class="btn secondary" type="button" data-check-blank="${item.id}">Check</button>
+        </div>
+        <small id="feedback-${item.id}" class="message"></small>
+      </div>`
+  ).join('');
+
+  fillBlanksList.querySelectorAll('[data-check-blank]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.checkBlank;
+      const item = FILL_BLANKS_DATA.find((entry) => entry.id === id);
+      const val = document.getElementById(`input-${id}`)?.value.trim().toLowerCase();
+      const fb = document.getElementById(`feedback-${id}`);
+      if (!item || !fb) return;
+      const ok = val === item.answer.toLowerCase();
+      fb.textContent = ok
+        ? `✔ Correct! "${item.answer}" completes the sentence.`
+        : `✖ Correct answer: "${item.answer}" (${item.hint}).`;
+      fb.className = `message ${ok ? 'success' : 'error'}`;
+    });
+  });
+}
+
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const target = pill.dataset.section;
