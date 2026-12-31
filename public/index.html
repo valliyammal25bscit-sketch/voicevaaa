@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Voicevaaa — Sign In</title>
+    <link rel="icon" type="image/svg+xml" href="assets/voicevaaa-logo.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <section id="splash-screen" class="splash-screen" aria-label="Loading Voicevaaa">
-      <div class="splash-logo" aria-hidden="true">V</div>
-      <h1 class="splash-title">Voicevaaa</h1>
+      <img class="splash-logo-img" src="assets/voicevaaa-logo.svg" alt="Voicevaaa logo" width="76" height="76" />
+      <h1 class="splash-title wordmark-gradient">Voicevaaa</h1>
       <p class="splash-tagline">Learn, Speak &amp; Master with Voice</p>
       <div class="splash-loader" role="progressbar" aria-label="Loading application">
         <div class="splash-loader-bar"></div>
@@ -33,9 +34,9 @@
 
       <section id="auth-view" class="card auth-card" aria-label="Authentication">
         <div class="brand">
-          <div class="brand-badge" aria-hidden="true">V</div>
+          <img class="brand-logo-img" src="assets/voicevaaa-logo.svg" alt="Voicevaaa logo" width="48" height="48" />
           <div>
-            <h1>Voicevaaa</h1>
+            <h1 class="wordmark-gradient">Voicevaaa</h1>
             <p class="subtitle">Your intelligent voice assistant</p>
           </div>
         </div>
@@ -100,9 +101,12 @@
 
       <section id="dashboard-view" class="card dashboard-card hidden" aria-label="Home Dashboard">
         <header class="dashboard-header">
-          <div>
-            <h2>Welcome, <span id="dashboard-username">User</span></h2>
-            <p class="subtitle">Voicevaaa Educational Learning Hub</p>
+          <div class="brand-inline">
+            <img class="brand-logo-img" src="assets/voicevaaa-logo.svg" alt="Voicevaaa logo" width="44" height="44" />
+            <div>
+              <h2>Welcome, <span id="dashboard-username" class="wordmark-gradient">User</span></h2>
+              <p class="subtitle">Voicevaaa Educational Learning Hub</p>
+            </div>
           </div>
           <button id="logout-btn" class="btn secondary" type="button">Logout</button>
         </header>

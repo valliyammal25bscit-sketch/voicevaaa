@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Voicevaaa Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="45%" stop-color="#0ea5e9" />
+      <stop offset="80%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bgGrad)" />
+  <!-- Education open book base -->
+  <path
+    d="M28 84 C42 76, 54 78, 64 86 C74 78, 86 76, 100 84 L100 96 C86 89, 74 91, 64 98 C54 91, 42 89, 28 96 Z"
+    fill="rgba(255,255,255,0.92)"
+  />
+  <!-- Voice soundwaves -->
+  <rect x="38" y="46" width="8" height="22" rx="4" fill="url(#waveGrad)" />
+  <rect x="52" y="34" width="8" height="38" rx="4" fill="url(#waveGrad)" />
+  <rect x="66" y="26" width="8" height="48" rx="4" fill="#ffffff" />
+  <rect x="80" y="38" width="8" height="32" rx="4" fill="url(#waveGrad)" />
+</svg>
