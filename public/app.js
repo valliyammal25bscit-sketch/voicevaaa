@@ -812,3 +812,44 @@ function renderSearchResults() {
 
 searchInput?.addEventListener('input', renderSearchResults);
 searchCategory?.addEventListener('change', renderSearchResults);
+
+
+const STORAGE_KEY_THEME = 'voicevaaa_theme';
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const profileTheme = document.getElementById('profile-theme');
+const profileUsername = document.getElementById('profile-username');
+const profileStats = document.getElementById('profile-stats');
+
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.body.classList.toggle('light-theme', isLight);
+  localStorage.setItem(STORAGE_KEY_THEME, isLight ? 'light' : 'dark');
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = isLight ? 'Switch to Dark Theme' : 'Switch to Light Theme';
+  }
+  if (profileTheme) {
+    profileTheme.textContent = isLight ? 'Light' : 'Dark';
+  }
+}
+
+function syncProfilePanel() {
+  const session = loadJson(STORAGE_KEY_SESSION, null);
+  const progress = loadProgress();
+  if (profileUsername && session?.username) {
+    profileUsername.textContent = session.username;
+  }
+  if (profileStats) {
+    const avg = progress.quizScores.length
+      ? Math.round(progress.quizScores.reduce((a, b) => a + b, 0) / progress.quizScores.length)
+      : 0;
+    profileStats.textContent = `${progress.completedLessons.length} lessons · ${progress.quizScores.length} quizzes · ${avg}% avg`;
+  }
+}
+
+themeToggleBtn?.addEventListener('click', () => {
+  const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || 'dark');
+syncProfilePanel();

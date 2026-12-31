@@ -19,6 +19,17 @@
   --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+body.light-theme {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-accent: #e2e8f0;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+}
+
 * {
   box-sizing: border-box;
 }
