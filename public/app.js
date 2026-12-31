@@ -704,3 +704,75 @@ document.getElementById('quiz-form')?.addEventListener('submit', () => {
 });
 
 saveAndRenderProgress(loadProgress());
+
+
+const STORAGE_KEY_BOOKMARKS = 'voicevaaa_bookmarks';
+const STORAGE_KEY_NOTES = 'voicevaaa_notes';
+
+function loadJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function renderBookmarks() {
+  const summaryEl = document.getElementById('bookmarks-summary');
+  if (!summaryEl) return;
+  const list = loadJson(STORAGE_KEY_BOOKMARKS, []);
+  summaryEl.textContent = list.length
+    ? `Bookmarked lessons: ${list.join(', ')}`
+    : 'Bookmarked lessons: None yet';
+}
+
+function renderNotes() {
+  const listEl = document.getElementById('notes-list');
+  if (!listEl) return;
+  const notes = loadJson(STORAGE_KEY_NOTES, []);
+  listEl.innerHTML = notes.length
+    ? notes
+        .map(
+          (n, idx) =>
+            `<li><strong>${n.title}:</strong> ${n.content} <button class="btn secondary" type="button" data-del-note="${idx}" style="padding:0.2rem 0.5rem; margin-left:0.4rem;">Delete</button></li>`
+        )
+        .join('')
+    : '<li>No personal grammar notes yet.</li>';
+
+  listEl.querySelectorAll('[data-del-note]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const updated = loadJson(STORAGE_KEY_NOTES, []).filter(
+        (_, idx) => idx !== Number(btn.dataset.delNote)
+      );
+      localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(updated));
+      renderNotes();
+    });
+  });
+}
+
+document.getElementById('bookmark-current-btn')?.addEventListener('click', () => {
+  const currentTitle =
+    document.getElementById('lesson-detail-title')?.textContent?.trim() || 'Active Voice Learning';
+  const list = loadJson(STORAGE_KEY_BOOKMARKS, []);
+  const exists = list.includes(currentTitle);
+  const next = exists ? list.filter((x) => x !== currentTitle) : [...list, currentTitle];
+  localStorage.setItem(STORAGE_KEY_BOOKMARKS, JSON.stringify(next));
+  renderBookmarks();
+});
+
+document.getElementById('note-form')?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const titleInput = document.getElementById('note-title');
+  const contentInput = document.getElementById('note-content');
+  const content = contentInput?.value.trim();
+  if (!content) return;
+  const notes = loadJson(STORAGE_KEY_NOTES, []);
+  notes.unshift({ title: titleInput?.value.trim() || 'Grammar Note', content });
+  localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
+  if (titleInput) titleInput.value = '';
+  if (contentInput) contentInput.value = '';
+  renderNotes();
+});
+
+renderBookmarks();
+renderNotes();

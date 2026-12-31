@@ -285,6 +285,25 @@
           </div>
           <div id="level-content" class="tf-result"></div>
         </section>
+
+        <section id="notes-section" class="progress-card" aria-label="Bookmarks and Personal Notes">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Study Toolkit</span>
+              <h3>Bookmarks &amp; Personal Notes</h3>
+            </div>
+            <button id="bookmark-current-btn" class="btn secondary" type="button">
+              Bookmark Active Lesson
+            </button>
+          </div>
+          <p id="bookmarks-summary" class="subtitle">Bookmarked lessons: None yet</p>
+          <form id="note-form" class="auth-form" style="margin-top:0.85rem;">
+            <input id="note-title" type="text" placeholder="Note title (e.g. Passive rule)" />
+            <input id="note-content" type="text" placeholder="Write your personal grammar note..." required />
+            <button class="btn primary" type="submit">Save Note</button>
+          </form>
+          <ul id="notes-list" class="tf-result"></ul>
+        </section>
       </section>
     </main>
 
