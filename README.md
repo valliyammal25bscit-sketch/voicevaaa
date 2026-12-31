@@ -51,3 +51,4 @@ npm test
 15. **Prompt 15 - Fill in the Blanks:** Create grammar exercises with instant feedback and correct answers, then commit and push to GitHub.
 16. **Prompt 16 - Difficulty Levels:** Provide beginner, intermediate, and advanced learning lessons, then commit and push to GitHub.
 17. **Prompt 17 - Quiz Results:** Display scores, correct answers, incorrect answers, and performance summaries, then commit and push to GitHub.
+18. **Prompt 18 - Progress Tracking:** Track completed lessons, quiz scores, and learning progress locally, then commit and push to GitHub.
