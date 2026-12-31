@@ -12,7 +12,7 @@ test('Modular pages render expected components', () => {
   const dashboard = createDashboardPage({ username: 'alex' });
   assert.equal(dashboard.route, '#/dashboard');
   assert.match(dashboard.render(), /alex/);
-  assert.match(dashboard.render(), /hey voiceva/);
+  assert.match(dashboard.render(), /Active Voice Learning/);
 });
 
 test('VoiceService matches commands from data layer', () => {

@@ -153,7 +153,7 @@ navPills.forEach((pill) => {
     const target = pill.dataset.section;
     navPills.forEach((btn) => btn.classList.toggle('active', btn === pill));
     dashboardTiles.forEach((tile) => {
-      const show = target === 'overview' || tile.dataset.group === target;
+      const show = target === 'all' || tile.dataset.group === target;
       tile.classList.toggle('hidden', !show);
     });
   });

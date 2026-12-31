@@ -108,31 +108,52 @@
         </header>
 
         <nav class="edu-nav" aria-label="Dashboard Sections">
-          <button class="nav-pill active" type="button" data-section="overview">Overview</button>
-          <button class="nav-pill" type="button" data-section="lessons">Voice Lessons</button>
-          <button class="nav-pill" type="button" data-section="practice">Practice Lab</button>
+          <button class="nav-pill active" type="button" data-section="all">All</button>
+          <button class="nav-pill" type="button" data-section="voice">Voice Learning</button>
+          <button class="nav-pill" type="button" data-section="lessons">Grammar Lessons</button>
+          <button class="nav-pill" type="button" data-section="practice">Practice</button>
+          <button class="nav-pill" type="button" data-section="quiz">Quiz</button>
         </nav>
 
+        <section class="progress-card" aria-label="Learning Progress">
+          <div class="progress-top">
+            <div>
+              <span class="tile-tag">Progress</span>
+              <h3>Learning Progress</h3>
+            </div>
+            <strong id="progress-percent">40%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: 40%"></div>
+          </div>
+          <p class="subtitle">4 of 10 lessons completed · 85% quiz accuracy · 3-day streak</p>
+        </section>
+
         <div id="dashboard-content" class="dashboard-grid">
-          <article class="tile" data-group="overview">
-            <span class="tile-tag">Assistant</span>
-            <h3>Voice Status</h3>
-            <p>Ready for wake word: <code>hey voiceva</code></p>
+          <article class="tile" data-group="voice">
+            <span class="tile-tag">Voice Module</span>
+            <h3>Active Voice Learning</h3>
+            <p>Master direct subject-verb-object sentences for clear communication.</p>
           </article>
-          <article class="tile" data-group="overview">
-            <span class="tile-tag">Session</span>
-            <h3>Active Learner</h3>
-            <p id="session-status">Authenticated &amp; synced</p>
+          <article class="tile" data-group="voice">
+            <span class="tile-tag">Voice Module</span>
+            <h3>Passive Voice Learning</h3>
+            <p>Learn when and how to emphasize the action or recipient in writing.</p>
           </article>
           <article class="tile" data-group="lessons">
-            <span class="tile-tag">Module 01</span>
-            <h3>Pronunciation &amp; Clarity</h3>
-            <p>Guided voice exercises for clear speech recognition.</p>
+            <span class="tile-tag">Core Grammar</span>
+            <h3>Grammar Lessons</h3>
+            <p>Structured lessons on tenses, auxiliaries, and sentence rules.</p>
           </article>
           <article class="tile" data-group="practice">
             <span class="tile-tag">Interactive</span>
-            <h3>Command Practice Lab</h3>
-            <p>Test custom voice triggers in a distraction-free workspace.</p>
+            <h3>Practice Exercises</h3>
+            <p>Convert active sentences to passive and sharpen accuracy step by step.</p>
+          </article>
+          <article class="tile" data-group="quiz">
+            <span class="tile-tag">Assessment</span>
+            <h3>Quiz Section</h3>
+            <p>Test your active &amp; passive voice mastery with instant feedback.</p>
           </article>
         </div>
       </section>
