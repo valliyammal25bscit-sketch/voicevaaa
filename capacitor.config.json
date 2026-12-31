@@ -1,0 +1,6 @@
+{
+  "appId": "com.voicevaaa.app",
+  "appName": "Voicevaaa",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}
