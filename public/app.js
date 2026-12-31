@@ -376,6 +376,82 @@ practiceForm?.addEventListener('submit', (event) => {
   practiceFeedback.innerHTML = `<p><strong>Score: ${score}/${Object.keys(PRACTICE_KEY).length}</strong></p><ul>${lines.join('')}</ul>`;
 });
 
+const QUIZ_QUESTIONS = [
+  {
+    id: 'q1',
+    question: 'Which sentence is in the active voice?',
+    options: [
+      'The report was submitted by Riya.',
+      'Riya submitted the report.',
+      'The report is being submitted.',
+      'The report had been submitted by Riya.'
+    ],
+    correctIndex: 1,
+    explanation: 'In "Riya submitted the report", the subject (Riya) performs the action directly.'
+  },
+  {
+    id: 'q2',
+    question: 'Choose the passive form of: "They will announce the results."',
+    options: [
+      'The results are announced by them.',
+      'The results were announced by them.',
+      'The results will be announced by them.',
+      'The results will announce by them.'
+    ],
+    correctIndex: 2,
+    explanation: 'Simple future passive uses "will be + past participle (announced)".'
+  },
+  {
+    id: 'q3',
+    question: 'Choose the passive form of: "She is writing a poem."',
+    options: [
+      'A poem is written by her.',
+      'A poem was being written by her.',
+      'A poem is being written by her.',
+      'A poem has been written by her.'
+    ],
+    correctIndex: 2,
+    explanation: 'Present continuous passive uses "is/are + being + V3".'
+  }
+];
+
+const quizForm = document.getElementById('quiz-form');
+const quizResults = document.getElementById('quiz-results');
+
+if (quizForm) {
+  quizForm.innerHTML =
+    QUIZ_QUESTIONS.map(
+      (q, qIdx) => `
+      <fieldset class="field" style="border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem;">
+        <legend><strong>${qIdx + 1}. ${q.question}</strong></legend>
+        ${q.options
+          .map(
+            (opt, oIdx) => `
+            <label style="display:flex; gap:0.5rem; align-items:center; margin-top:0.35rem; color:var(--text);">
+              <input type="radio" name="${q.id}" value="${oIdx}" style="width:auto;" required />
+              <span>${opt}</span>
+            </label>`
+          )
+          .join('')}
+      </fieldset>`
+    ).join('') + '<button class="btn primary" type="submit">Submit Quiz</button>';
+
+  quizForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!quizResults) return;
+    let score = 0;
+    const summary = QUIZ_QUESTIONS.map((q, idx) => {
+      const chosen = quizForm.querySelector(`input[name="${q.id}"]:checked`)?.value;
+      const ok = Number(chosen) === q.correctIndex;
+      if (ok) score += 1;
+      return `<li>${ok ? '✔' : '✖'} <strong>Q${idx + 1}:</strong> ${
+        ok ? 'Correct!' : `Correct answer: "${q.options[q.correctIndex]}"`
+      } — <em>${q.explanation}</em></li>`;
+    });
+    quizResults.innerHTML = `<p><strong>Quiz Score: ${score}/${QUIZ_QUESTIONS.length}</strong></p><ul>${summary.join('')}</ul>`;
+  });
+}
+
 navPills.forEach((pill) => {
   pill.addEventListener('click', () => {
     const target = pill.dataset.section;
