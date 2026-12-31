@@ -115,6 +115,20 @@
           <button class="nav-pill" type="button" data-section="quiz">Quiz</button>
         </nav>
 
+        <section id="search-section" class="progress-card" aria-label="Search Learning Content">
+          <div class="transformer-form" style="margin-top:0;">
+            <input id="search-input" type="search" placeholder="Search lessons, examples, grammar rules, practice..." />
+            <select id="search-category" aria-label="Filter search category">
+              <option value="all">All Categories</option>
+              <option value="lesson">Lessons</option>
+              <option value="rule">Grammar Rules</option>
+              <option value="example">Examples</option>
+              <option value="practice">Practice</option>
+            </select>
+          </div>
+          <ul id="search-results" class="tf-result"></ul>
+        </section>
+
         <section class="progress-card" aria-label="Learning Progress">
           <div class="progress-top">
             <div>

@@ -776,3 +776,39 @@ document.getElementById('note-form')?.addEventListener('submit', (event) => {
 
 renderBookmarks();
 renderNotes();
+
+
+const SEARCH_ITEMS = [
+  { category: 'lesson', title: 'Active Voice Learning', text: 'Subject + Verb + Object — doer performs the action.' },
+  { category: 'lesson', title: 'Passive Voice Learning', text: 'Object + to be + V3 — receiver comes first.' },
+  { category: 'rule', title: 'Passive Auxiliary Rule', text: 'Use is/are (present), was/were (past), will be (future) + past participle (V3).' },
+  { category: 'example', title: 'Present Declarative', text: 'The librarian arranges the books. → The books are arranged by the librarian.' },
+  { category: 'example', title: 'Past Interrogative', text: 'Did the students complete the quiz? → Was the quiz completed by the students?' },
+  { category: 'practice', title: 'Practice Exercise 1', text: 'Choose the passive voice form of: The chef prepares dinner.' },
+  { category: 'practice', title: 'Practice Exercise 3', text: 'Transform to passive voice: Alex painted the fence.' }
+];
+
+const searchInput = document.getElementById('search-input');
+const searchCategory = document.getElementById('search-category');
+const searchResults = document.getElementById('search-results');
+
+function renderSearchResults() {
+  if (!searchResults || !searchInput || !searchCategory) return;
+  const q = searchInput.value.trim().toLowerCase();
+  const cat = searchCategory.value;
+  if (!q) {
+    searchResults.innerHTML = '';
+    return;
+  }
+  const hits = SEARCH_ITEMS.filter(
+    (item) =>
+      (cat === 'all' || item.category === cat) &&
+      (item.title.toLowerCase().includes(q) || item.text.toLowerCase().includes(q))
+  );
+  searchResults.innerHTML = hits.length
+    ? hits.map((h) => `<li><code>${h.category}</code> <strong>${h.title}:</strong> ${h.text}</li>`).join('')
+    : '<li>No matching lessons, rules, examples, or exercises found.</li>';
+}
+
+searchInput?.addEventListener('input', renderSearchResults);
+searchCategory?.addEventListener('change', renderSearchResults);
