@@ -74,6 +74,8 @@ function switchTab(mode) {
 function navigateToDashboard(username) {
   localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({ username }));
   dashboardUsername.textContent = username;
+  const profileUserEl = document.getElementById('profile-username');
+  if (profileUserEl) profileUserEl.textContent = username;
   authView.classList.add('hidden');
   dashboardView.classList.remove('hidden');
   document.title = 'Voicevaaa — Home Dashboard';
@@ -677,6 +679,10 @@ function saveAndRenderProgress(progress) {
   if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
   if (subEl) {
     subEl.textContent = `${count} of ${total} lessons completed · ${avg}% avg quiz score`;
+  }
+  const profileStatsEl = document.getElementById('profile-stats');
+  if (profileStatsEl) {
+    profileStatsEl.textContent = `${count} lessons · ${progress.quizScores.length} quizzes · ${avg}% avg`;
   }
 }
 
